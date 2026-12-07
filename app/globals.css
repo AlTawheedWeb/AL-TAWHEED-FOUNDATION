@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #070f2b;
+  --color-navy-900: #0d1a45;
+  --color-navy-800: #14245c;
+  --color-navy-700: #1e3275;
+  --color-navy-600: #2c4391;
+
+  --color-gold-300: #ecd79a;
+  --color-gold-400: #dfbf6a;
+  --color-gold-500: #c9a24a;
+  --color-gold-600: #a9822f;
+  --color-gold-700: #86651f;
+
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fbf6ec;
+  --color-cream-200: #f4ead6;
+  --color-cream-300: #eadbbd;
+
+  /* Headings use the same normal sans font as body text. */
+  --font-serif: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Slightly larger small text sizes for readability (Tailwind defaults: 12 / 14 / 16 / 18px). */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.9375rem; /* 15px */
+  --text-base: 1.125rem; /* 18px */
+  --text-lg: 1.25rem; /* 20px */
+
+  --animate-fade-up: fade-up 0.45s ease-out both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  --animate-hero-in: hero-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  --animate-hero-zoom: hero-zoom 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  --animate-band-shine: band-shine 7s ease-in-out infinite;
+  @keyframes band-shine {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    45%,
+    100% {
+      transform: translateX(420%) skewX(-20deg);
+    }
+  }
+
+  --animate-marquee: marquee 16s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  --shadow-soft: 0 10px 30px -12px rgb(13 26 69 / 0.18);
+  --shadow-gold: 0 12px 30px -12px rgb(169 130 47 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    /* Stops slide-in animations from creating sideways scroll on phones (clip keeps sticky working). */
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-base text-navy-900 antialiased;
+  }
+  /* All paragraph text is semibold site-wide. */
+  p {
+    @apply font-semibold;
+  }
+  ::selection {
+    @apply bg-gold-300 text-navy-950;
+  }
+}
+
+@layer utilities {
+  /* Islamic arch window shape */
+  .arch {
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
+  .arch-sm {
+    border-radius: 999px 999px 1rem 1rem;
+  }
+
+  /* Subtle 8-point star geometric pattern */
+  .pattern-geo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Cpath d='M16 16h48v48H16z' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .pattern-geo-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23dfbf6a' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Cpath d='M16 16h48v48H16z' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(100deg, var(--color-gold-600), var(--color-gold-400) 50%, var(--color-gold-600));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gold-shine 6s linear infinite;
+  }
+}
+
+/* Themed scrollbar: gold thumb on a cream track.
+   Chrome / Edge / Safari use the ::-webkit-scrollbar rules; Firefox uses scrollbar-color.
+   (scrollbar-color is limited to Firefox because Chrome ignores the webkit rules when it is set.) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-gold-400), var(--color-gold-600));
+  border: 3px solid var(--color-cream-100);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-navy-800);
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-cream-100);
+}
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--color-gold-500) var(--color-cream-100);
+  }
+}
+
+@keyframes gold-shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Scroll reveal: add `reveal`, `reveal-left`, `reveal-right` or `reveal-zoom` to an element.
+   Optional stagger: style={{ "--reveal-i": index }}.
+   Uses CSS scroll-driven animations (no JavaScript). Browsers without support, and users who
+   prefer reduced motion, simply see the content without the animation.
+   Keyframes use `transform`, so Tailwind's hover `translate` / `scale` utilities still work. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-i, 0) * 6%) entry calc(55% + var(--reveal-i, 0) * 6%);
+    }
+    .reveal-left {
+      animation-name: reveal-left;
+    }
+    .reveal-right {
+      animation-name: reveal-right;
+    }
+    .reveal-zoom {
+      animation-name: reveal-zoom;
+    }
+  }
+}
+
+/* Themed <select> dropdown (add class "themed-select").
+   Uses the customizable select feature (Chrome, Edge, Android). Other browsers keep
+   their own native dropdown, which still works the same. */
+@supports (appearance: base-select) {
+  .themed-select,
+  .themed-select::picker(select) {
+    appearance: base-select;
+  }
+  .themed-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+  .themed-select::picker-icon {
+    content: "";
+    flex-shrink: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.25rem;
+    border-right: 2px solid var(--color-gold-600);
+    border-bottom: 2px solid var(--color-gold-600);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .themed-select:open::picker-icon {
+    transform: translateY(2px) rotate(225deg);
+  }
+  .themed-select::picker(select) {
+    margin-block: 6px;
+    min-width: anchor-size(width);
+    padding: 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--color-gold-500) 45%, transparent);
+    border-radius: 1rem;
+    background: var(--color-cream-50);
+    box-shadow: var(--shadow-soft);
+  }
+  .themed-select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.7rem;
+    color: var(--color-navy-900);
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .themed-select option:hover,
+  .themed-select option:focus-visible {
+    background: var(--color-cream-200);
+    color: var(--color-gold-700);
+  }
+  .themed-select option:checked {
+    background: linear-gradient(135deg, var(--color-navy-800), var(--color-navy-950));
+    color: #fff;
+  }
+  .themed-select option::checkmark {
+    order: 1;
+    color: var(--color-gold-400);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
