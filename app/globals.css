@@ -103,20 +103,12 @@
 }
 
 @layer utilities {
-  /* Islamic arch window shape */
-  .arch {
-    border-radius: 999px 999px 1.5rem 1.5rem;
-  }
-  .arch-sm {
-    border-radius: 999px 999px 1rem 1rem;
-  }
-
-  /* Subtle 8-point star geometric pattern */
+  /* Subtle dotted pattern (neutral, any community) */
   .pattern-geo {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Cpath d='M16 16h48v48H16z' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23c9a24a' fill-opacity='0.22'%3E%3Ccircle cx='24' cy='24' r='1.8'/%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='48' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='48' r='1.2'/%3E%3Ccircle cx='48' cy='48' r='1.2'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='9' fill='none' stroke='%23c9a24a' stroke-opacity='0.09'/%3E%3C/svg%3E");
   }
   .pattern-geo-light {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23dfbf6a' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Cpath d='M16 16h48v48H16z' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23dfbf6a' fill-opacity='0.2'%3E%3Ccircle cx='24' cy='24' r='1.8'/%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='48' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='48' r='1.2'/%3E%3Ccircle cx='48' cy='48' r='1.2'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='9' fill='none' stroke='%23dfbf6a' stroke-opacity='0.1'/%3E%3C/svg%3E");
   }
 
   .text-gold-gradient {

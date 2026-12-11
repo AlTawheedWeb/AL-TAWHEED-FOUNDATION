@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, GraduationCap, HandHeart, HeartPulse, House, Info, Mail, MapPin, Menu, Phone, PhoneCall, Send, X } from "lucide-react";
 import Instagram from "./ui/InstagramIcon";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 import { nav, site } from "@/lib/content";
 
 // Icons for the mobile menu rows
@@ -261,7 +261,7 @@ export default function Navbar() {
           {/* Header */}
           <div className="relative shrink-0 overflow-hidden bg-linear-to-br from-navy-800 to-navy-950 px-5 pb-6 pt-5">
             <div className="pattern-geo-light pointer-events-none absolute inset-0" aria-hidden="true" />
-            <MosqueSkyline className="pointer-events-none absolute -bottom-1 right-0 w-56 text-gold-500 opacity-20" />
+            <Foliage className="pointer-events-none absolute -bottom-1 right-0 w-56 text-gold-500 opacity-20" />
             <div className="relative flex items-center justify-between gap-3">
               <Link href="/" onClick={close} className="flex min-w-0 items-center gap-3">
                 <Image src="/logo.png" alt="" width={64} height={64} className="size-14 shrink-0 rounded-full ring-2 ring-gold-400" />

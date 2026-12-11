@@ -11,7 +11,7 @@ import FAQ from "./FAQ";
 import ProcessSteps from "./ProcessSteps";
 import ImageSlot from "./ui/ImageSlot";
 import LinedHeading, { Flourish } from "./ui/LinedHeading";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
 
 const sectionMeta = {
@@ -35,7 +35,7 @@ export default function ProgramDetail({ program }) {
   const meta = sectionMeta[program.section];
   const others = programsIn(program.section).filter((p) => p.slug !== program.slug);
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    `Assalamu Alaikum, I would like to know more about: ${program.title}`
+    `Hello, I would like to know more about: ${program.title}`
   )}`;
   const isCourse = program.section === "education";
   const heroLayouts = { split: SplitProgramHero, courses: CoursesProgramHero };
@@ -186,7 +186,7 @@ export default function ProgramDetail({ program }) {
             {/* Help card */}
             <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-navy-800 via-navy-900 to-navy-950 p-7 text-white shadow-soft ring-1 ring-gold-500/30">
               <div className="pattern-geo-light pointer-events-none absolute inset-0" aria-hidden="true" />
-              <MosqueSkyline className="pointer-events-none absolute -bottom-1 right-0 w-64 text-gold-500 opacity-15" />
+              <Foliage className="pointer-events-none absolute -bottom-1 right-0 w-64 text-gold-500 opacity-15" />
               <div className="relative">
                 <h3 className="font-serif text-2xl font-extrabold tracking-tight">Need help choosing?</h3>
                 <span className="mt-3 block h-0.5 w-12 rounded-full bg-gold-400" aria-hidden="true" />

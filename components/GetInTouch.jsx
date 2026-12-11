@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import Instagram from "./ui/InstagramIcon";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 import { site } from "@/lib/content";
 
 const Divider = () => (
@@ -24,8 +24,8 @@ export default function GetInTouch() {
       aria-labelledby="get-in-touch"
       className="relative overflow-hidden border-t border-gold-500/30 bg-linear-to-r from-cream-100 via-cream-50 to-cream-100"
     >
-      <MosqueSkyline className="pointer-events-none absolute -bottom-1 -left-10 hidden w-80 text-gold-500 opacity-20 md:block" />
-      <MosqueSkyline className="pointer-events-none absolute -bottom-1 -right-10 hidden w-80 -scale-x-100 text-gold-500 opacity-20 md:block" />
+      <Foliage className="pointer-events-none absolute -bottom-1 -left-10 hidden w-80 text-gold-500 opacity-20 md:block" />
+      <Foliage className="pointer-events-none absolute -bottom-1 -right-10 hidden w-80 -scale-x-100 text-gold-500 opacity-20 md:block" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_auto_1.1fr_auto_auto] lg:gap-10 lg:py-14">
         {/* Heading */}

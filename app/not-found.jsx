@@ -13,29 +13,19 @@ export default function NotFound() {
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-4 pb-24 pt-8 sm:px-6 sm:pb-32 lg:grid-cols-2 lg:gap-10">
         {/* Artwork: on top on phones, right side on lg */}
-        <div className="relative mx-auto aspect-[1284/1225] w-full max-w-72 animate-hero-in sm:max-w-sm lg:order-2 lg:max-w-lg">
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-xs animate-hero-in overflow-hidden rounded-[2.5rem] shadow-soft ring-4 ring-gold-400/70 sm:max-w-md lg:order-2 lg:max-w-xl">
           <Image
-            src="/images/not-found-art.webp"
+            src="/images/education-books.webp"
             alt=""
             fill
             priority
-            sizes="(max-width: 640px) 288px, (max-width: 1024px) 384px, 512px"
-            className="object-contain drop-shadow-xl"
+            sizes="(max-width: 640px) 320px, (max-width: 1024px) 448px, 576px"
+            className="object-cover"
           />
         </div>
 
         <div className="text-center lg:order-1">
-          <div className="relative mx-auto w-fit animate-hero-in pt-14 [animation-delay:120ms] sm:pt-20">
-            {/* Gold dome outline above the number */}
-            <svg viewBox="0 0 320 130" className="absolute inset-x-0 top-0 mx-auto w-full text-gold-500" aria-hidden="true">
-              <path
-                d="M6 124C0 96 24 82 62 86C58 54 96 48 118 38C138 30 152 20 160 4C168 20 182 30 202 38C224 48 262 54 258 86C296 82 320 96 314 124"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-            </svg>
+          <div className="relative mx-auto w-fit animate-hero-in [animation-delay:120ms]">
             <p className="relative px-4 font-serif text-[7rem] font-extrabold leading-none tracking-tight text-navy-900 sm:text-[10rem]">404</p>
           </div>
 

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GraduationCap, HandHeart, Heart, Stethoscope, Users } from "lucide-react";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 
 const features = [
   { icon: Stethoscope, title: "Healthcare Support", text: "Medical care & wellness services" },
@@ -26,7 +26,7 @@ export default function WelfareHero() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pt-6 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-8 lg:pt-12">
         {/* Collage: on top on phones, right side on lg */}
-        <div className="relative aspect-[1650/919] w-full animate-hero-in lg:order-2">
+        <div className="relative aspect-[1681/935] w-full animate-hero-in lg:order-2">
           <Image
             src="/images/welfare-collage-hd.webp"
             alt="Food support, health check-ups and education for families"
@@ -39,7 +39,7 @@ export default function WelfareHero() {
 
         {/* Text */}
         <div className="relative text-center lg:order-1 lg:pb-6 lg:text-left">
-          <MosqueSkyline className="pointer-events-none absolute -bottom-6 left-0 hidden w-96 text-gold-500 opacity-15 lg:block" />
+          <Foliage className="pointer-events-none absolute -bottom-6 left-0 hidden w-96 text-gold-500 opacity-15 lg:block" />
           <span className="inline-flex animate-hero-in items-center gap-2 rounded-full border border-gold-500/40 bg-white/85 px-4 py-2 text-sm font-bold text-navy-900 shadow-soft">
             <Users className="size-4 fill-gold-500 text-gold-600" aria-hidden="true" />
             Our Welfare Initiatives

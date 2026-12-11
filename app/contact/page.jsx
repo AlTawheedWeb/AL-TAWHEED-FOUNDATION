@@ -2,7 +2,7 @@ import { Building2, MapPin, Navigation, Phone } from "lucide-react";
 import ContactHero from "@/components/ContactHero";
 import Contact from "@/components/Contact";
 import LinedHeading from "@/components/ui/LinedHeading";
-import MosqueSkyline from "@/components/ui/MosqueSkyline";
+import Foliage from "@/components/ui/Foliage";
 import { site } from "@/lib/content";
 
 export const metadata = {
@@ -46,7 +46,7 @@ export default function ContactPage() {
             {/* Office details */}
             <aside className="reveal-right relative flex flex-col overflow-hidden rounded-3xl bg-linear-to-br from-navy-800 via-navy-900 to-navy-950 p-8 text-white shadow-soft ring-1 ring-gold-500/30">
               <div className="pattern-geo-light pointer-events-none absolute inset-0" aria-hidden="true" />
-              <MosqueSkyline className="pointer-events-none absolute -bottom-1 right-0 w-72 text-gold-500 opacity-15" />
+              <Foliage className="pointer-events-none absolute -bottom-1 right-0 w-72 text-gold-500 opacity-15" />
 
               <div className="relative">
                 <span className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-gold-400 to-gold-600 text-navy-950 shadow-gold">

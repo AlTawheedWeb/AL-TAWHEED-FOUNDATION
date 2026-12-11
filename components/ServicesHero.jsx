@@ -43,7 +43,7 @@ export default function ServicesHero() {
             <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_78%,transparent)] lg:[clip-path:url(#services-hero-curve)] lg:[mask-image:none]">
               <Image
                 src="/images/building.png"
-                alt="A cream stone building with tall arches and a garden"
+                alt="A modern building with a landscaped garden"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 48vw"

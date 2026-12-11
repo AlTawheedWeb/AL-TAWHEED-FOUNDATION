@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronUp, Mail, MapPin, Phone } from "lucide-react";
 import Instagram from "./ui/InstagramIcon";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 import GetInTouch from "./GetInTouch";
 import { site } from "@/lib/content";
 import { programHref, programs } from "@/lib/programs";
@@ -56,7 +56,7 @@ export default function Footer() {
         <div className="h-1 bg-linear-to-r from-gold-700 via-gold-300 to-gold-700" aria-hidden="true" />
         <div className="pattern-geo-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-40 -top-40 size-[30rem] rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true" />
-        <MosqueSkyline className="pointer-events-none absolute bottom-16 right-0 w-[34rem] max-w-full text-gold-500 opacity-[0.07]" />
+        <Foliage className="pointer-events-none absolute bottom-16 right-0 w-[34rem] max-w-full text-gold-500 opacity-[0.07]" />
 
         <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.35fr_0.75fr_1.15fr_1.1fr] lg:gap-10">
           {/* Brand */}

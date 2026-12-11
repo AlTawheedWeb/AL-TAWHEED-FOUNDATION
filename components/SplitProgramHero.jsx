@@ -2,35 +2,38 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ChevronRight, Home, Landmark } from "lucide-react";
 
-// One wave across the whole banner. Under the artwork it stays high enough to cover the
-// lower edge of the photo; the front layer (bottle, towels) is drawn above it.
+// One wave across the whole banner. Under the photo it stays high enough to cover the photo's lower edge.
 const WAVE = "M0 20C180 50 320 122 540 122C700 122 760 40 900 18C1040 -2 1180 16 1440 16";
 
-const ART_SIZES = "(max-width: 1024px) 100vw, 46vw";
-const ART_CLASS = "animate-hero-in object-cover object-[40%_bottom]";
+// Soft curved left edge of the photo (same curve for the clip and the gold line)
+const CURVE = "M0.22 0C0.1 0.2 0 0.5 0.005 1";
 
 /**
- * Banner for programs whose `banner.layout` is "split": text on the left, artwork on the right,
- * optional ornament in the far left corner.
+ * Banner for programs whose `banner.layout` is "split": text on the left, a photo with a curved
+ * gold edge on the right and a navy-gold wave along the bottom.
  */
 export default function SplitProgramHero({ program, crumbs, bookHref, bookLabel }) {
   const { banner } = program;
   const [line1, line2] = banner.titleLines;
   return (
     <section className="relative overflow-hidden bg-linear-to-r from-cream-100 via-cream-50 to-cream-50">
-      {/* Corner ornament (xl+) */}
-      {banner.ornament && (
-        <div className="absolute left-0 top-0 hidden h-[74%] w-[10%] [mask-image:linear-gradient(to_right,black_55%,transparent)] xl:block" aria-hidden="true">
-          <div className="relative size-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-            <Image src={banner.ornament} alt="" fill sizes="10vw" className="object-cover object-left-top" />
-          </div>
-        </div>
-      )}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="split-hero-curve" clipPathUnits="objectBoundingBox">
+            <path d={`${CURVE}L1 1L1 0Z`} />
+          </clipPath>
+        </defs>
+      </svg>
 
       <div className="relative flex flex-col lg:block lg:h-[max(36rem,35.2vw)]">
-        {/* Artwork */}
-        <div className="relative aspect-[1434/1097] w-full [mask-image:linear-gradient(to_bottom,black_78%,transparent)] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[46%] lg:[mask-image:none]">
-          <Image src={banner.art} alt={banner.artAlt} fill priority sizes={ART_SIZES} className={ART_CLASS} />
+        {/* Photo */}
+        <div className="relative aspect-4/3 w-full [mask-image:linear-gradient(to_bottom,black_78%,transparent)] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[46%] lg:[mask-image:none]">
+          <div className="absolute inset-0 lg:[clip-path:url(#split-hero-curve)]">
+            <Image src={banner.art} alt={banner.artAlt} fill priority sizes="(max-width: 1024px) 100vw, 46vw" className="animate-hero-zoom object-cover object-center" />
+          </div>
+          <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden size-full overflow-visible lg:block" aria-hidden="true">
+            <path d={CURVE} fill="none" stroke="var(--color-gold-500)" strokeWidth="10" vectorEffect="non-scaling-stroke" />
+          </svg>
         </div>
 
         {/* Bottom wave (lg+), above the photo */}
@@ -38,13 +41,6 @@ export default function SplitProgramHero({ program, crumbs, bookHref, bookLabel 
           <path d={`${WAVE}V140H0Z`} fill="#01245c" />
           <path d={WAVE} fill="none" stroke="var(--color-gold-400)" strokeWidth="9" vectorEffect="non-scaling-stroke" />
         </svg>
-
-        {/* Front layer: same box and fit as the artwork, so the two stay aligned */}
-        {banner.artFront && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] lg:block" aria-hidden="true">
-            <Image src={banner.artFront} alt="" fill priority sizes={ART_SIZES} className={ART_CLASS} />
-          </div>
-        )}
 
         {/* Text */}
         <div className="relative -mt-8 px-4 pb-16 text-center sm:px-6 sm:pb-24 lg:mt-0 lg:w-[54%] lg:px-0 lg:pb-0 lg:pl-[5%] lg:pt-8 lg:text-left xl:pl-[13%]">

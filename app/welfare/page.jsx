@@ -3,7 +3,7 @@ import WelfareHero from "@/components/WelfareHero";
 import CTABanner from "@/components/CTABanner";
 import ImageSlot from "@/components/ui/ImageSlot";
 import LinedHeading, { Flourish } from "@/components/ui/LinedHeading";
-import MosqueSkyline from "@/components/ui/MosqueSkyline";
+import Foliage from "@/components/ui/Foliage";
 import RingIcon from "@/components/ui/RingIcon";
 import { welfare } from "@/lib/content";
 
@@ -37,7 +37,7 @@ export default function WelfarePage() {
               <span className="pattern-geo-light pointer-events-none absolute inset-0" aria-hidden="true" />
               <Quote className="absolute left-5 top-6 size-8 text-gold-400 sm:left-6 sm:size-10" aria-hidden="true" />
               <p className="relative text-lg leading-relaxed text-cream-100 sm:text-xl">
-                &ldquo;The best of people are those who are most beneficial to people.&rdquo;
+                &ldquo;Serving people is at the heart of everything we do.&rdquo;
               </p>
             </blockquote>
           </div>
@@ -61,7 +61,7 @@ export default function WelfarePage() {
       {/* Initiatives */}
       <section id="initiatives" className="relative overflow-hidden bg-linear-to-b from-cream-100 to-cream-50 py-20 sm:py-24">
         <div className="pattern-geo pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
-        <MosqueSkyline className="pointer-events-none absolute -bottom-1 right-0 hidden w-[34rem] text-gold-500 opacity-15 lg:block" />
+        <Foliage className="pointer-events-none absolute -bottom-1 right-0 hidden w-[34rem] text-gold-500 opacity-15 lg:block" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <LinedHeading eyebrow="Our Initiatives" title="How We" highlight="Serve" flourish />
 

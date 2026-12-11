@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, ChevronRight, GraduationCap, Home } from "lucide-react";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 
 // Photo frame shapes (same path for the clip and the gold line)
 const SHAPES = {
-  // mosque-arch left edge, photo flush with the right side of the screen
+  // soft curved left edge, photo flush with the right side of the screen
   side: {
-    line: "M0.37 0C0.28 0.04 0.175 0.09 0.155 0.24C0.06 0.28 0 0.4 0 0.56V1",
+    line: "M0.3 0C0.15 0.2 0 0.45 0 0.62V1",
     close: "H1V0Z",
     box: "lg:inset-y-0 lg:right-0 lg:w-[49%]",
     clip: "lg:[clip-path:url(#program-hero-side)]",
@@ -16,20 +16,20 @@ const SHAPES = {
   collage: {
     box: "lg:bottom-0 lg:right-[4%] lg:top-5 lg:w-[49%]",
     clip: "",
-    mobile: "aspect-[1608/964] mt-5 lg:mt-0",
+    mobile: "aspect-[1621/966] mt-5 lg:mt-0",
     fit: "object-contain",
   },
-  // full pointed dome
-  dome: {
-    line: "M0 1V0.47C0.03 0.36 0.09 0.29 0.17 0.265C0.22 0.13 0.42 0.12 0.5 0C0.58 0.12 0.78 0.13 0.83 0.265C0.91 0.29 0.97 0.36 1 0.47V1",
+  // rounded top (soft oval), no pointed shapes
+  round: {
+    line: "M0 1V0.4C0 0.18 0.22 0 0.5 0C0.78 0 1 0.18 1 0.4V1",
     close: "Z",
     box: "lg:bottom-0 lg:right-[4%] lg:top-3 lg:w-[45%]",
-    clip: "lg:[clip-path:url(#program-hero-dome)]",
+    clip: "lg:[clip-path:url(#program-hero-round)]",
   },
 };
 const WAVE = "M0 10C220 110 480 160 720 160C960 160 1220 110 1440 10";
 
-/** Banner for programs whose `banner.layout` is "courses": text, arch photo, feature strip and a stats pill. */
+/** Banner for programs whose `banner.layout` is "courses": text, shaped photo, feature strip and a stats pill. */
 export default function CoursesProgramHero({ program, crumbs, bookHref }) {
   const { banner } = program;
   const [line1, line2] = banner.titleLines;
@@ -57,7 +57,7 @@ export default function CoursesProgramHero({ program, crumbs, bookHref }) {
       </svg>
 
       <div className="relative flex flex-col lg:block lg:h-[max(31rem,29vw)]">
-        {/* Photo: on top on phones, arch on the right on lg */}
+        {/* Photo: on top on phones, shaped photo on the right on lg */}
         <div className={`relative w-full lg:absolute lg:aspect-auto ${shape.mobile ?? "aspect-[1671/941]"} ${shape.box}`}>
           <div className={`absolute inset-0 ${shape.clip}`}>
             <Image src={banner.art} alt={banner.artAlt} fill priority sizes="(max-width: 1024px) 100vw, 49vw" className={shape.fit ? `animate-hero-in ${shape.fit}` : "animate-hero-zoom object-cover object-[48%_bottom]"} />
@@ -71,7 +71,7 @@ export default function CoursesProgramHero({ program, crumbs, bookHref }) {
 
         {/* Text */}
         <div className="relative px-4 pt-6 text-center sm:px-6 lg:flex lg:h-full lg:w-[52%] lg:flex-col lg:justify-center lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-0 lg:pt-0 lg:text-left">
-          <MosqueSkyline className="pointer-events-none absolute -bottom-2 right-0 hidden w-[30rem] text-gold-500 opacity-15 lg:block" />
+          <Foliage className="pointer-events-none absolute -bottom-2 right-0 hidden w-[30rem] text-gold-500 opacity-15 lg:block" />
 
           <nav aria-label="Breadcrumb" className="relative flex animate-hero-in justify-center lg:justify-start">
             <ol className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-gold-500/30 bg-white/90 px-4 py-2 text-xs font-bold text-navy-900 shadow-soft sm:text-sm">

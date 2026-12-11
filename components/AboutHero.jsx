@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, ChevronRight, HandHeart, HeartPulse, Users } from "lucide-react";
+import { BookOpen, ChevronRight, HandHeart, HeartPulse, Leaf, Users } from "lucide-react";
 
 const features = [
   { icon: HeartPulse, label: "Health Support" },
@@ -9,19 +9,18 @@ const features = [
   { icon: HandHeart, label: "Community Care" },
 ];
 
-/* Gold lines with a small dome between them */
-function DomeDivider() {
+/* Gold lines with a small leaf between them */
+function LeafDivider() {
   return (
-    <svg viewBox="0 0 160 28" className="mx-auto mt-3 h-7 w-40 text-gold-500" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 22h46M108 22h46" strokeOpacity="0.7" />
-        <path d="M62 22V14M98 22V14M70 22v-6c0-6 6-8 10-12 4 4 10 6 10 12v6M60 22h40M80 4V1" />
-      </g>
-    </svg>
+    <div className="mx-auto mt-3 flex w-40 items-center gap-2 text-gold-500" aria-hidden="true">
+      <span className="h-px flex-1 bg-linear-to-r from-transparent to-gold-500" />
+      <Leaf className="size-5" strokeWidth={1.6} />
+      <span className="h-px flex-1 bg-linear-to-l from-transparent to-gold-500" />
+    </div>
   );
 }
 
-/** About page banner: photo collage on the left, mosque on the right, gold wave along the bottom. */
+/** About page banner: photo collage on the left, books and graduation cap on the right, gold wave along the bottom. */
 export default function AboutHero() {
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-cream-100 via-cream-50 to-cream-100">
@@ -40,20 +39,20 @@ export default function AboutHero() {
       </div>
       <div className="absolute inset-y-0 right-0 hidden w-[27%] animate-hero-in [animation-delay:150ms] [mask-image:linear-gradient(to_left,black_65%,transparent)] lg:block xl:w-[30%]">
         <Image
-          src="/images/about-mosque.webp"
-          alt="A white mosque with minarets at sunrise"
+          src="/images/education-books.webp"
+          alt="A graduation cap on a stack of books with a diploma and a globe"
           fill
           priority
           sizes="30vw"
-          className="object-cover object-[60%_bottom]"
+          className="object-cover object-[48%_bottom]"
         />
       </div>
 
-      {/* Phones/tablets: mosque banner on top, fading into the background */}
+      {/* Phones/tablets: photo on top, fading into the background */}
       <div className="relative aspect-4/3 w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent)] sm:aspect-[2/1] lg:hidden">
         <Image
-          src="/images/about-mosque.webp"
-          alt="A white mosque with minarets at sunrise"
+          src="/images/education-books.webp"
+          alt="A graduation cap on a stack of books with a diploma and a globe"
           fill
           priority
           sizes="100vw"
@@ -83,7 +82,7 @@ export default function AboutHero() {
           About <span className="text-gold-gradient">Al-Tawheed</span>
         </h1>
         <div className="animate-hero-in [animation-delay:220ms]">
-          <DomeDivider />
+          <LeafDivider />
         </div>
         <p className="mx-auto mt-3 max-w-lg animate-hero-in text-[15px] leading-relaxed text-navy-900/85 [animation-delay:300ms] sm:text-lg">
           A foundation for health, education and human welfare, serving Hyderabad with care and integrity.

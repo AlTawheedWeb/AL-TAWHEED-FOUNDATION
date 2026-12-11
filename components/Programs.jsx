@@ -16,7 +16,7 @@ import WhatsAppIcon from "./ui/WhatsAppIcon";
 */
 function Detail({ program }) {
   const Icon = program.icon;
-  const msg = encodeURIComponent(`Assalamu Alaikum, I would like to know more about: ${program.title}`);
+  const msg = encodeURIComponent(`Hello, I would like to know more about: ${program.title}`);
   return (
     <div className="animate-fade-up rounded-4xl bg-linear-to-br from-gold-400/60 via-gold-500/10 to-gold-400/60 p-px shadow-soft">
       <div className="overflow-hidden rounded-[calc(2rem-1px)] bg-white">

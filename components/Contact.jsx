@@ -27,7 +27,7 @@ export default function Contact({ showHeading = true }) {
     if (!interests.includes(form.interest)) return setError("Please choose a valid option.");
     setError("");
     const text = [
-      "Assalamu Alaikum, Al-Tawheed Foundation.",
+      "Hello, Al-Tawheed Foundation.",
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Interested in: ${form.interest}`,

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Phone, Send } from "lucide-react";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 import { site } from "@/lib/content";
 
 export default function CTABanner({
@@ -14,7 +14,7 @@ export default function CTABanner({
         <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-navy-800 via-navy-900 to-navy-950 px-6 py-12 text-center shadow-soft ring-1 ring-gold-500/30 sm:px-12 sm:py-14 md:text-left">
           <div className="pattern-geo-light pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-gold-500/20 blur-3xl" aria-hidden="true" />
-          <MosqueSkyline className="pointer-events-none absolute -bottom-1 right-0 w-96 text-gold-500 opacity-15" />
+          <Foliage className="pointer-events-none absolute -bottom-1 right-0 w-96 text-gold-500 opacity-15" />
 
           <div className="relative flex flex-col items-center gap-8 md:flex-row md:justify-between">
             <div className="max-w-2xl">

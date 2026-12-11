@@ -1,6 +1,6 @@
 import { about } from "@/lib/content";
 import ImageSlot from "./ui/ImageSlot";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 
 /* Gold flourish under the title, left-aligned */
 function Flourish() {
@@ -19,7 +19,7 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-hidden bg-linear-to-r from-cream-50 to-cream-100 py-16 sm:py-20">
       <div className="pattern-geo pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-      <MosqueSkyline className="pointer-events-none absolute -bottom-1 right-0 w-72 text-gold-500 opacity-30 sm:w-[26rem] lg:w-[34rem]" />
+      <Foliage className="pointer-events-none absolute -bottom-1 right-0 w-72 text-gold-500 opacity-30 sm:w-[26rem] lg:w-[34rem]" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* Photo: full 4:3 image with a gold offset frame */}

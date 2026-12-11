@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import MosqueSkyline from "./ui/MosqueSkyline";
+import Foliage from "./ui/Foliage";
 import { Flourish } from "./ui/LinedHeading";
 
 /** Banner at the top of inner pages. `crumbs`: [{ label, href? }] (last one is the current page). */
@@ -11,7 +11,7 @@ export default function PageHero({ eyebrow, title, text, crumbs = [] }) {
       <div className="pattern-geo pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-gold-300/40 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full bg-gold-300/30 blur-3xl" aria-hidden="true" />
-      <MosqueSkyline className="pointer-events-none absolute -bottom-1 left-1/2 w-[46rem] max-w-none -translate-x-1/2 text-gold-500 opacity-20 sm:w-[60rem]" />
+      <Foliage className="pointer-events-none absolute -bottom-1 left-1/2 w-[46rem] max-w-none -translate-x-1/2 text-gold-500 opacity-20 sm:w-[60rem]" />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-14 text-center sm:px-6 sm:pb-28 sm:pt-16">
         {crumbs.length > 0 && (
